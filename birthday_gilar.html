@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 17th Birthday, Gilar</title>
+<style>
+:root{--pink:#d9c9b2;--rose:#9b806b;--cream:#fbf7f0;--ink:#665548}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at top,#eee5d8,#fbf7f0 55%,#f3eee5);min-height:100vh;overflow-x:hidden}
+main{width:min(720px,92%);margin:auto;padding:28px 0 60px}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+.kicker{font:600 12px/1.5 system-ui;letter-spacing:3px;text-transform:uppercase;color:var(--rose)}
+h1{font-size:clamp(42px,10vw,78px);line-height:1.02;margin:18px 0;color:#8d6b55;font-weight:normal}
+.name{font-size:clamp(28px,7vw,48px);font-style:italic;margin:0 0 16px}
+.sub{font:15px/1.7 system-ui;color:#8a796d;max-width:420px}
+button{border:0;border-radius:999px;background:#9b7868;color:white;padding:14px 24px;font:600 14px system-ui;cursor:pointer;box-shadow:0 8px 24px #9b786833;transition:.2s}
+button:hover{transform:translateY(-2px);background:#806052}
+.open{margin-top:26px}
+section{background:#ffffffc9;border:1px solid #e6d9c8;border-radius:26px;padding:clamp(20px,5vw,34px);margin:22px 0;box-shadow:0 12px 35px #9a80651c}
+h2{font-weight:normal;color:#8d6b55;font-size:30px;margin:0 0 18px;text-align:center}
+p{font:15px/1.9 system-ui;color:#7c5a6b}
+.center{text-align:center}
+.letter{display:none;white-space:pre-line}
+.letter.show{display:block;animation:fade .6s ease}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:16px;background:#f2eadf}
+.photo-note{font:12px system-ui;text-align:center;color:#9b8b7b}
+input[type=file]{display:none}
+.photo-btn{display:inline-block;margin:14px auto 0;background:#e9dfd1;color:#806052;box-shadow:none}
+.footer{text-align:center;font:13px system-ui;color:#9b8b7b;padding:18px}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:float 7s linear forwards;opacity:.65}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.gallery img{height:140px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">a little birthday surprise ✦</div>
+    <h1>Happy<br>17th Birthday</h1>
+    <div class="name">Gilar Pratama</div>
+    <p class="sub">December 1, 2009<br>Hari spesial untuk seseorang yang spesial.</p>
+    <button class="open" onclick="openSurprise()">Open your surprise ✦</button>
+    <div style="font-size:25px;margin-top:26px;color:#b5a18b">୨୧ ✦ ୨୧</div>
+  </div>
+
+  <section id="message">
+    <h2>A birthday note for Gilar ✦</h2>
+    <p class="center">Ada sedikit pesan yang disiapkan khusus buat kamu...</p>
+    <div class="letter" id="letter">
+      Happy birthday, Gilar Pratama! ✦
+
+      Selamat bertambah usia yang ke-17. Semoga di umur yang baru ini, kamu selalu diberi kesehatan, kebahagiaan, dan banyak hal baik yang datang satu per satu.
+
+      Semoga semua yang sedang kamu usahakan bisa tercapai, langkah kamu selalu dimudahkan, dan kamu tetap jadi orang baik yang punya banyak alasan untuk tersenyum.
+
+      Terima kasih sudah menjadi bagian dari cerita yang berarti. Semoga hari ini jadi hari yang menyenangkan, penuh kejutan kecil, dan kenangan manis yang bisa kamu ingat.
+
+      Enjoy your special day, my love.
+      You deserve so many good things. ✦
+    </div>
+    <p class="center"><button id="letterBtn" onclick="toggleLetter()">Buka suratnya 💌</button></p>
+  </section>
+
+  <section>
+    <h2>A few good memories</h2>
+    <p class="photo-note">Tambahkan foto favorit kalian dari perangkatmu. Foto hanya ditampilkan di browser ini.</p>
+    <div class="gallery" id="gallery">
+      <div class="photo-note" style="grid-column:1/-1">✦ Your favorite memories will go here ✦</div>
+    </div>
+    <p class="center"><label class="photo-btn button" for="photos"><button type="button" class="photo-btn">Add our photos +</button></label></p>
+    <input id="photos" type="file" accept="image/*" multiple>
+  </section>
+
+  <section class="center">
+    <h2>One more wish ✨</h2>
+    <p>Semoga tahun ini membawa cerita baru yang lebih indah, lebih banyak tawa, dan hal-hal yang bikin kamu bangga sama diri sendiri.</p>
+    <p style="font-size:25px;color:#9b7868">✦ Wishing you the best ✦</p>
+  </section>
+  <div class="footer">made especially for Gilar · ✦</div>
+</main>
+<script>
+function openSurprise(){
+  document.getElementById('message').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>toggleLetter(true),450);
+  for(let i=0;i<18;i++)setTimeout(makeHeart,i*120);
+}
+function toggleLetter(force){
+  const el=document.getElementById('letter');
+  const show=force===true||!el.classList.contains('show');
+  el.classList.toggle('show',show);
+  document.getElementById('letterBtn').textContent=show?'Tutup surat ✦':'Buka suratnya 💌';
+}
+function makeHeart(){
+  const h=document.createElement('span');h.className='heart';h.textContent=['✦','✧','✧','୨୧'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*22)+'px';h.style.color=['#d66b91','#e9a0bd','#c95783'][Math.floor(Math.random()*3)];
+  document.body.appendChild(h);setTimeout(()=>h.remove(),7000);
+}
+document.getElementById('photos').addEventListener('change',e=>{
+  const gallery=document.getElementById('gallery');gallery.innerHTML='';
+  [...e.target.files].forEach(file=>{
+    const img=document.createElement('img');img.alt='Birthday memory';img.src=URL.createObjectURL(file);gallery.appendChild(img);
+  });
+});
+</script>
+</body>
+</html>
